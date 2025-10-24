@@ -1,0 +1,5 @@
+.idea
+*.iml
+assets/lib/fontawesome/*
+assets/lib/.DS_Store
+announcements.html

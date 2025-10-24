@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Array Methods</title>
+</head>
+<body>
+
+<script>
+
+  var x = [10, 20, 30];
+  console.log(x); // [10, 20, 30]
+
+  /*
+  =====================================
+  push()
+  Adds one or more elements to the end of an array and returns the new length of the array.
+  */
+  x.push(40);
+  console.log(x); // [10, 20, 30, 40]
+
+  x.push(50, 60);
+  console.log(x); // [10, 20, 30, 40, 50, 60]
+
+
+  /*
+  =====================================
+  unshift()
+  Adds one or more elements to the beginning of an array and returns the new length of the array.
+  */
+  x.unshift("A");
+  console.log(x); // ['A', 10, 20, 30, 40, 50, 60]
+
+  x.unshift("B", "C");
+  console.log(x); // ['B', 'C', 'A', 10, 20, 30, 40, 50, 60]
+
+
+  /*
+  =====================================
+  pop()
+  Removes the last element from an array and returns that element.
+  */
+  // ['B', 'C', 'A', 10, 20, 30, 40, 50, 60]
+  x.pop();
+  console.log(x); // ['B', 'C', 'A', 10, 20, 30, 40, 50]
+
+
+  /*
+  =====================================
+  shift()
+  Removes the first element from an array and returns that element.
+  */
+  // ['B', 'C', 'A', 10, 20, 30, 40, 50]
+  x.shift();
+  console.log(x); // // ['C', 'A', 10, 20, 30, 40, 50]
+
+
+  /*
+  =====================================
+  concat()
+  Joins two or more arrays and returns a new array.
+  */
+  var a = ["A", "B", "C"];
+  var b = ["D", "E", "F"];
+
+  var c = a.concat(b);
+  console.log(c); // ['A', 'B', 'C', 'D', 'E', 'F']
+
+  c = b.concat(a);
+  console.log(c); // ['D', 'E', 'F', 'A', 'B', 'C']
+
+  /*
+  =====================================
+  slice():
+  Returns a shallow copy of a portion of an array into a new array.
+  */
+  var y = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+  var res = y.slice();
+  console.log(res); // [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+  res = y.slice(3);
+  console.log(res); // [40, 50, 60, 70, 80, 90, 100]
+
+  res = y.slice(3, 8);
+  console.log(res); // [40, 50, 60, 70, 80]
+
+  res = y.slice(-1);
+  console.log(res); // [100]
+
+  res = y.slice(-3);
+  console.log(res); // [80, 90, 100]
+
+  /*
+  =====================================
+  splice():
+  Adds or removes elements from an array at a specified position.
+  */
+  var y = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+  let removed_items = y.splice(7);
+  console.log("Removed Items: ", removed_items); // [80, 90, 100]
+  console.log("y: ", y); // [10, 20, 30, 40, 50, 60, 70]
+
+  removed_items = y.splice(1, 5); // remove 5 elements from index 1
+  console.log("Removed Items: ", removed_items); // [20, 30, 40, 50, 60]
+  console.log("y: ", y); // [10, 70]
+
+  var y = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+  removed_items = y.splice(1, 5, 100, 200, 300);
+  console.log("Removed Items: ", removed_items); // [20, 30, 40, 50, 60]
+  console.log("y: ", y); // [10, 100, 200, 300, 70, 80, 90, 100];
+
+  /*
+  =====================================
+  includes():
+  Determines whether an array includes a certain value among its entries
+  */
+  var fruits = ["apple", "mango", "orange", "pineapple"];
+  console.log(fruits.includes("mango")); // true
+  console.log(fruits.includes("orange")); // true
+  console.log(fruits.includes("gaduguda")); // false
+
+  /*
+  =====================================
+  filter():
+  Creates a new array with all elements that pass the test implemented by the provided function.
+  */
+   var number_list = [1, 2, 3, 4, 5, 2];
+
+   /*var even_number_list = [];
+
+   for(var i=0; i<number_list.length; i++) {
+       if(number_list[i]%2===0) {
+           even_number_list.push(number_list[i]);
+       }
+   }*/
+
+  var even_number_list = number_list.filter(function(item) {
+      return item%2===0;
+  });
+
+  console.log("Even Number List: ", even_number_list);
+
+
+  /*
+  =====================================
+  forEach():
+  Executes a provided function once for each array element.
+  */
+
+  /*
+  In Java
+  =======
+  String[] fruits = {"apple", "mango", "orange", "pineapple"};
+
+  for(String item : fruits) {
+    s.o.p(item);
+  }
+  */
+  var fruits = ["apple", "mango", "orange", "pineapple"];
+  fruits.forEach(function(item){
+      console.log(item);
+  });
+
+  /*
+  =====================================
+  map():
+  Creates a new array with the results of calling a provided function on every element in the array.
+  */
+  var programming_lang = ["Java", "Python", "JavaScript", "GoLang"];
+
+  programming_lang.map((item, index) => {
+      console.log(index + " : " + item);
+  });
+
+  /*
+  =====================================
+  sort():
+  Sorts the elements of an array in place and returns the array.
+  */
+  var item_array = [20, 60, 10, 40, 50, 80, 70, 30, 100, 90];
+
+  var sorted_arry = item_array.sort();
+  console.log(sorted_arry); // [10,100,20,30,40,50,60,70,80,90]
+
+  var sorted_arry = item_array.sort((a, b) => a - b); // ascending order
+  console.log(sorted_arry); // [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+  var sorted_arry = item_array.sort((a, b) => b - a); // descending order
+  console.log(sorted_arry); // [100, 90, 80, 70, 60, 50, 40, 30, 20, 10]
+
+  /*
+  =====================================
+  reverse():
+  Reverses the order of the elements in an array.
+  */
+  var letters = ["A", "B", "C", "D"];
+  var reversed_array = letters.reverse();
+  console.log(reversed_array); // ['D', 'C', 'B', 'A']
+
+  /*
+  =====================================
+  toString():
+  Returns a string representing the specified array and its elements.
+  */
+  var z = [1, 3, 5];
+  console.log(z.toString()); // '1,3,5'
+
+  /*
+  =====================================
+  join():
+  Joins all elements of an array into a string.
+  */
+  var letters = ["A", "B", "C", "D"];
+  console.log(letters.join("*")); // 'A*B*C*D'
+  console.log(letters.join("=")); // 'A=B=C=D'
+  console.log(letters.join("->")); // 'A->B->C->D'
+  console.log(letters.join("")); // 'ABCD'
+  console.log(letters.join("^")); // 'A^B^C^D'
+</script>
+</body>
+</html>
